@@ -1,0 +1,61 @@
+services:
+  - type: web
+    name: ultimatepos
+    env: docker
+    plan: standard
+    region: oregon
+    dockerfilePath: ./Dockerfile
+    autoDeploy: true
+    envVars:
+      - key: APP_ENV
+        value: production
+      - key: APP_DEBUG
+        value: "false"
+      - key: APP_URL
+        value: https://ultimatepos.onrender.com
+      - key: APP_TIMEZONE
+        value: Asia/Kolkata
+      - key: DB_CONNECTION
+        value: mysql
+      - key: DB_HOST
+        value: your-mysql-host.render.com
+      - key: DB_PORT
+        value: "3306"
+      - key: DB_DATABASE
+        value: ultimatepos
+      - key: DB_USERNAME
+        value: ultimatepos
+      - key: DB_PASSWORD
+        value: your-secure-password
+      - key: CACHE_DRIVER
+        value: file
+      - key: SESSION_DRIVER
+        value: file
+      - key: QUEUE_CONNECTION
+        value: sync
+      - key: FILESYSTEM_DISK
+        value: s3
+      - key: AWS_ACCESS_KEY_ID
+        value: your-aws-access-key
+      - key: AWS_SECRET_ACCESS_KEY
+        value: your-aws-secret-key
+      - key: AWS_DEFAULT_REGION
+        value: us-east-1
+      - key: AWS_BUCKET
+        value: your-s3-bucket
+      - key: MAIL_MAILER
+        value: smtp
+      - key: MAIL_HOST
+        value: smtp.mailtrap.io
+      - key: MAIL_PORT
+        value: "2525"
+      - key: MAIL_USERNAME
+        value: your-mail-username
+      - key: MAIL_PASSWORD
+        value: your-mail-password
+      - key: MAIL_ENCRYPTION
+        value: tls
+      - key: BACKUP_DISK
+        value: local
+      - key: LOG_CHANNEL
+        value: stack
